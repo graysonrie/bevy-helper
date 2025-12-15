@@ -105,7 +105,7 @@ fn add_mod_declaration(
     let content = fs::read_to_string(mod_path)?;
 
     // Check if mod declaration already exists
-    let mod_decl = format!("mod {};", module_name);
+    let mod_decl = format!("mod {module_name};\nuse {module_name}::*;");
     if content.contains(&mod_decl) {
         return Ok(()); // Already exists, skip
     }
